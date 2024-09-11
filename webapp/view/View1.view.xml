@@ -1,0 +1,311 @@
+<mvc:View
+    controllerName="togg.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:svm="sap.ui.comp.smartvariants"
+    height="100%"
+>
+    <f:DynamicPage id="_IDGenDynamicPage" headerExpanded="{/headerExpanded}">
+        <f:title>
+        
+            <!-- <f:DynamicPageTitle>
+                <f:heading>
+                    <svm:SmartVariantManagement
+                        id="svm"
+                        showExecuteOnSelection="true"
+                    />
+                </f:heading>
+                <f:expandedContent>
+                    <Label
+                        id="expandedLabel"
+                        text="{i18n>noFiltersActive}"
+                    />
+                </f:expandedContent>
+                <f:snappedContent>
+                    <Label
+                        id="snappedLabel"
+                        text="{i18n>noFiltersActive}"
+                    />
+                </f:snappedContent>
+            </f:DynamicPageTitle> -->
+        </f:title>
+
+        <f:header>
+            <f:DynamicPageHeader id="_IDGenDynamicPageHeader">
+                <f:content>
+                    <fb:FilterBar
+                        id="filterbar"
+                        persistencyKey="myPersKey"
+                        useToolbar="false"
+                        search=".onSearch"
+                        filterChange=".onFilterChange"
+                        afterVariantLoad=".onAfterVariantLoad"
+                    >
+                        <fb:filterGroupItems>
+                            <fb:FilterGroupItem id="_IDGenFilterGroupItem1"
+                                name="Navlun Siparişi"
+                                label="{i18n>NavlunSiparişi}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Input id="_IDGenInput" placeholder="{i18n>freightOrderPlaceholder}" showValueHelp="true" />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem id="_IDGenFilterGroupItem2"
+                                name="Nakliyeci"
+                                label="{i18n>Nakliyeci}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Input id="_IDGenInput1" showValueHelp="true" />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem id="_IDGenFilterGroupItem"
+                                name="KaynakLokasyonu"
+                                label="{i18n>KaynakLokasyonu}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Input id="_IDGenInput2" showValueHelp="true" />
+                                </fb:control>
+
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem id="_IDGenFilterGroupItem3" 
+                                name="tenderstatus"
+                                label="{i18n>tenderstatus}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                 <fb:control>
+                                    <MultiComboBox id="_IDGenMultiComboBox1" 
+                                        selectionChange=".onSelectionChange"
+                                        items="{path: '/tenderstatus'}"
+                                    >
+                                        <core:Item id="_IDGenItem" 
+                                            key="{key}"
+                                            text="{name}"
+                                        />
+                                    </MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem id="_IDGenFilterGroupItem4"
+                                name="SürücüAdı"
+                                label="{i18n>SürücüAdı}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Input id="_IDGenInput3" showValueHelp="true" />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                             <fb:FilterGroupItem id="_IDGenFilterGroupItem5"
+                                name="Plaka"
+                                label="{i18n>Plaka}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Input id="_IDGenInput4" showValueHelp="true" />
+                                </fb:control>
+
+                            </fb:FilterGroupItem>
+                                 <fb:FilterGroupItem id="_IDGenFilterGroupItem6"
+                                name="ÇıkışTarihi/Saati"
+                                label="{i18n>ÇıkışTarihi/Saati}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <DatePicker
+					                    id="DP1"
+					                    placeholder="Enter Date"
+					                    change="handleChange"
+					                    class="sapUiSmallMarginBottom"/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                        </fb:filterGroupItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <Table
+                id="table"
+                inset="false"
+                items="{path: 'mainModel>/tSpotProjeDegData',
+ 
+                        sorter : {
+                            path : 'sourcelocation',
+                            group : true
+                        }
+               
+                }"
+            >
+    <headerToolbar>
+        <OverflowToolbar id="_IDGenOverflowToolbar">
+            <Title
+                id="_IDGenTitle"
+                text="{i18n>orderId} ({= ${mainModel>/tSpotProjeDegData}.length})"
+                level="H2"/>
+            <ToolbarSpacer id="_IDGenToolbarSpacer"/>
+            
+            <!-- <Button
+                id="_IDGenButton-3"
+                tooltip="Sort"
+                icon="sap-icon://delete"
+                press="handleSortButtonPressed"/>
+                
+            <Button
+                id="_IDGenButton-4"
+                tooltip="Sort"
+                icon="sap-icon://activity-items"
+                press="handleSortButtonPressed"/> -->
+                
+            <Button
+                id="_IDGenButton"
+                tooltip="Sort"
+                icon="sap-icon://sort"
+                press="handleSortButtonPressed"/>
+
+                 <Button
+                id="_IDGenButton6"
+                tooltip="Group"
+                icon="sap-icon://excel-attachment"
+                press="handleGroupButtonPressed"/>
+                
+            <!-- <Button
+                id="_IDGenButton1"
+                tooltip="Filter"
+                icon="sap-icon://filter"
+                press="handleFilterButtonPressed"/>
+                
+            <Button
+                id="_IDGenButton2"
+                tooltip="Group"
+                icon="sap-icon://group-2"
+                press="handleGroupButtonPressed"/>
+                
+            <ToggleButton
+                id="_IDGenToggleButton"
+                icon="sap-icon://action-settings"
+                tooltip="Enable Custom Context Menu"
+                press="onToggleContextMenu"/>
+
+                <Button
+                id="_IDGenButton6"
+                tooltip="Group"
+                icon="sap-icon://text-color"
+                press="handleGroupButtonPressed"/> -->
+                
+                
+            <!-- <Button
+                id="_IDGenButton3"
+                tooltip="Group"
+                icon="sap-icon://print"
+                press="handleGroupButtonPressed"/>
+                
+            <Button
+                id="_IDGenButton4"
+                tooltip="Group"
+                icon="sap-icon://full-screen"
+                press="handleGroupButtonPressed"/> -->
+                
+                            </OverflowToolbar>
+                        </headerToolbar>
+
+                <columns>
+                    <Column id="_IDGenColumn"
+                        minScreenWidth="Tablet"
+                        demandPopin="true"
+                    >
+                        <Text id="_IDGenText" text="{i18n>orderId}" />
+                    </Column>
+                    <Column id="_IDGenColumn1"
+                        minScreenWidth="Tablet"
+                        demandPopin="true"
+                    >
+                        <Text id="_IDGenText1" text="{i18n>status}" />
+                    </Column>
+                    <Column id="_IDGenColumn2"
+                        minScreenWidth="Tablet"
+                        demandPopin="true"
+                    >
+                        <Text id="_IDGenText2" text="{i18n>tenderstatus}" />
+                    </Column>
+                    <Column id="_IDGenColumn3"
+                        minScreenWidth="Tablet"
+                        demandPopin="true"
+                    >
+                        <Text id="_IDGenText3" text="{i18n>carrier}" />
+                    </Column>
+                    <Column id="_IDGenColumn4"
+                        minScreenWidth="Tablet"
+                        demandPopin="true"
+                    >
+                        <Text id="_IDGenText4" text="{i18n>sourcelocation}" />
+                    </Column>
+                    <Column id="_IDGenColumn5"
+                        minScreenWidth="Tablet"
+                        demandPopin="true"
+                    >
+                        <Text id="_IDGenText5" text="{i18n>targetLocation}" />
+                    </Column>
+                    <Column id="_IDGenColumn6"
+                        minScreenWidth="Tablet"
+                        demandPopin="true"
+                    >
+                        <Text id="_IDGenText6" text="{i18n>releasedatetime}" />
+
+                    </Column>
+                    <Column id="_IDGenColumn12"
+                        minScreenWidth="Tablet"
+                        demandPopin="true"
+                    >
+                        <Text id="_IDGenText12" text="{i18n>amount}" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem id="_IDGenColumnListItem" vAlign="Middle">
+                        <cells>
+                            <ObjectIdentifier 
+                            id="_IDGenObjectIdentifier" title="{mainModel>orderId}"/>
+                           
+                            <ObjectStatus id="_IDGenObjectStatus"
+                            class="sapUiSmallMarginBottom"
+                            text=""
+                            inverted="true"
+                            active="true"
+                            state="{path: 'mainModel>status', formatter: '.formatter.getIconBystatus1'}"
+                            icon="{path: 'mainModel>status', formatter: '.formatter.getIconBystatus'}" />
+                            <Text id="_IDGenText8" text="{mainModel>tenderstatus}" />
+                            <Text id="_IDGenText9" text="{mainModel>carrier}" />
+                            <Text id="_IDGenText10" text="{mainModel>sourcelocation}" />
+                            <Text id="_IDGenText11" text="{mainModel>targetLocation}" />
+                            <Text id="_IDGenText13" text="{mainModel>releasedatetime}" />
+                            <Text id="_IDGenText14" text="{mainModel>amount}" />
+                            <ObjectNumber id="_IDGenObjectNumber"
+                                number="{parts: ['mainModel>Amount',
+                                                'mainModel>Currency'],
+                                type: 'sap.ui.model.type.Currency'}"
+                                
+                                unit="{mainModel>Currency}"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>
